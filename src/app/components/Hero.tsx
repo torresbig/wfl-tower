@@ -1,248 +1,71 @@
-import { useState, useEffect } from "react";
-import { Instagram } from "lucide-react";
-import { teamJoinUrl, registrationDate, raceDate, formatDateShort, formatDateTimeShort, formatDateLong } from "../constants";
+import { useEffect, useState } from "react";
+import { teamJoinUrl, registrationDate, raceDate, formatDateShort, formatDateTimeShort } from "../constants";
 
-const rotatingMessages = [
-  {
-    id: 1,
-    content: "APPRUN: Jeder kann von überall auf der Welt teilnehmen. Man muss nicht vor Ort sein.",
-  },
-  {
-    id: 2,
-    content: "Mehr Einblicke und Infos auf Instagram ",
-    instagramLink: "https://www.instagram.com/thomas_sborn/",
-    instagramLabel: "@thomas_sborn",
-  },
-  {
-    id: 3,
-    content: "Gemeinsam laufen, rollen oder gehen für die, die es nicht können",
-  },
-  {
-    id: 4,
-    content: "Gemeinsam nehmen wir am \"Wings for life World Run\" teil und laufen für die Heilung von Querschnittlähmung",
-  },
-  {
-    id: 5,
-    content: "100% der Startgebühr und Spenden gehen in die Forschung.",
-  },
-  {
-    id: 6,
-    content: `Weltweit laufen Tausende Menschen gleichzeitig los. In Deutschland um 13 Uhr am ${formatDateLong(raceDate)}. In anderen Zeitzonen entsprechend früher oder später.`,
-  },
-  {
-    id: 7,
-    content: "Du möchtest oder kannst nicht Laufen? Dann spende gerne eine kleine Summe. Dafür gerne eine Email an ",
-    email: "wfl_tower@t-online.de ",
-    instagramText: " oder über Instagram an ",
-    instagramLink: "https://www.instagram.com/thomas_sborn/",
-    instagramLabel: "@thomas_sborn",
-  },
-  {
-    id: 8,
-    content: "der gemeinsame Lauf in Simmern ist ein privates Event, bei dem jeder auf eigene Verantwortung am World Run teilnimmt",
-  },
- /* {
-    id: 9,
-    content: "Gib mir ein Motivationsschub! Spende pro Kilometer um mich fertig zu machen. ",
-    link: "https://www.wingsforlifeworldrun.com/de/overlays/users/97zmMP/donate/perkm",
-    label: "<< Hier spenden >>",
-  },
-  */
-];
-
-// Hilfsfunktion zum Mischen der Reihenfolge (Fisher-Yates Shuffle)
-const shuffleArray = (array: number[]) => {
-  const shuffled = [...array];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-  return shuffled;
-};
-
-const formattedTargetDate = formatDateTimeShort(raceDate);
+// Ausschließlich bereits vorhandene Teamfotos aus dem Repository verwenden.
+const localPhotos = Object.entries(import.meta.glob("../../assets/bilder/slide/*.{jpg,jpeg,png,webp}", {
+  eager: true,
+  import: "default",
+  query: "?url",
+})) as Array<[string, string]>;
+const heroPhoto = localPhotos.find(([path]) => path.endsWith("/Team6.jpg"))?.[1] ?? localPhotos[0]?.[1];
 
 export function Hero() {
-  const [timeLeft, setTimeLeft] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  });
-  
-  // Wir speichern die aktuelle Reihenfolge der Indizes
-  const [order, setOrder] = useState<number[]>([]);
-  // Und an welcher Stelle in dieser Reihenfolge wir gerade sind
-  const [currentIndexInOrder, setCurrentIndexInOrder] = useState(0);
-
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
   const registrationOpen = new Date() >= registrationDate;
-  const formattedRegDate = formatDateShort(registrationDate);
 
-  // Initialisierung: Countdown-Timer und erste zufällige Reihenfolge festlegen
   useEffect(() => {
-    const updateCountdown = () => {
-      const now = new Date();
-      const diffTime = raceDate.getTime() - now.getTime();
-      const clampedTime = Math.max(0, diffTime);
-
-      const days = Math.floor(clampedTime / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((clampedTime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((clampedTime % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((clampedTime % (1000 * 60)) / 1000);
-
-      setTimeLeft({ days, hours, minutes, seconds });
+    const update = () => {
+      const remaining = Math.max(0, raceDate.getTime() - Date.now());
+      setTimeLeft({
+        days: Math.floor(remaining / 86400000),
+        hours: Math.floor((remaining % 86400000) / 3600000),
+        minutes: Math.floor((remaining % 3600000) / 60000),
+        seconds: Math.floor((remaining % 60000) / 1000),
+      });
     };
-
-    updateCountdown();
-    const countdownInterval = setInterval(updateCountdown, 1000);
-
-    // Erstellt ein Array [0, 1, 2, ... 8] und mischt es
-    const initialIndices = Array.from(rotatingMessages.keys());
-    setOrder(shuffleArray(initialIndices));
-
-    return () => clearInterval(countdownInterval);
+    update();
+    const timer = window.setInterval(update, 1000);
+    return () => window.clearInterval(timer);
   }, []);
 
-  // Intervall-Logik
-  useEffect(() => {
-    if (order.length === 0) return;
-
-    const interval = setInterval(() => {
-      setCurrentIndexInOrder((prevIndex) => {
-        const nextIndex = prevIndex + 1;
-        
-        // Wenn wir am Ende der Liste angekommen sind:
-        if (nextIndex >= order.length) {
-          // Neue zufällige Reihenfolge generieren
-          setOrder(shuffleArray(Array.from(rotatingMessages.keys())));
-          return 0; // Wieder vorne anfangen
-        }
-        return nextIndex;
-      });
-    }, 4500);
-
-    return () => clearInterval(interval);
-  }, [order]);
-
-  // Die aktuell anzuzeigende Nachricht basierend auf der gemischten Reihenfolge
-  const activeMessage = order.length > 0 
-    ? rotatingMessages[order[currentIndexInOrder]] 
-    : rotatingMessages[0];
-
   return (
-    <section className="min-h-screen flex flex-col items-center justify-between bg-gradient-to-b from-[#003056] to-[#002040] text-white px-4 pt-16 pb-12">
-      <div className="w-full flex flex-col items-center">
-        <div className="w-full max-w-5xl text-center">
-          <div className="mb-6">
-            <img
-              src="https://img.redbull.com/images/e_trim:10:transparent/bo_5px_solid_rgb:00000000/q_auto,f_png/redbullcom/2014/04/29/1331648035613_4/wings-for-life-world-run-logo-large"
-              alt="Wings for Life World Run"
-              className="h-20 md:h-28 mx-auto"
-            />
+    <header id="start" className="relative isolate min-h-[92svh] overflow-hidden bg-[#062d45] text-white">
+      {heroPhoto && <img src={heroPhoto} alt="Tower & Friends gemeinsam beim Wings for Life World Run" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" fetchPriority="high" />}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#031d30]/95 via-[#062d45]/75 to-[#062d45]/15" />
+      <div className="mx-auto flex min-h-[92svh] max-w-7xl flex-col px-5 pb-12 pt-5 sm:px-8 lg:px-12">
+        <nav aria-label="Hauptnavigation" className="flex items-center justify-between border-b border-white/20 pb-5">
+          <a href="#start" className="text-lg font-black tracking-tight">TOWER <span className="text-[#ef315e]">&</span> FRIENDS</a>
+          <div className="hidden items-center gap-8 text-sm font-semibold text-white/85 md:flex">
+            <a className="transition hover:text-white" href="#geschichte">Unsere Geschichte</a>
+            <a className="transition hover:text-white" href="#galerie">Einblicke</a>
+            <a className="transition hover:text-white" href="#wings-for-life">Der World Run</a>
+            <a className="transition hover:text-white" href="#kontakt">Kontakt</a>
           </div>
+          <a href="#mitmachen" className="rounded-full border border-white/60 px-4 py-2 text-sm font-semibold transition hover:bg-white hover:text-[#062d45]">Mitmachen</a>
+        </nav>
 
-          <div className="mb-4">
-            <p className="text-2xl md:text-3xl font-bold text-[#E2004C] mb-2">{formattedTargetDate}</p>
-            <p className="text-base md:text-lg text-white/90">
-              {timeLeft.days} Tage - {String(timeLeft.hours).padStart(2, "0")}:{String(timeLeft.minutes).padStart(2, "0")}:{String(timeLeft.seconds).padStart(2, "0")} bis zum Start
-            </p>
-          </div>
-          <h1 className="text-4xl md:text-6xl font-bold mb-4">Tower & Friends</h1>
-
-          <div className="mx-auto mb-8 max-w-3xl rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur-sm transition-all duration-700">
-            <p className="text-base sm:text-lg md:text-xl leading-8 text-white/90 min-h-[100px] flex flex-wrap justify-center items-center">
-              {activeMessage.email || activeMessage.instagramLink ? (
-                <>
-                  {activeMessage.content}
-                  {activeMessage.email && (
-                    <a
-                      href={`mailto:${activeMessage.email}`}
-                      className="font-semibold text-white underline transition-colors duration-200 hover:text-[#E2004C] ml-1"
-                    >
-                      {activeMessage.email}
-                    </a>
-                  )}
-                  {activeMessage.instagramLink && (
-                    <>
-                      {activeMessage.instagramText}
-                      <a
-                        href={activeMessage.instagramLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 font-semibold text-white underline transition-colors duration-200 hover:text-[#E2004C] ml-1"
-                      >
-                        <Instagram className="h-5 w-5" />
-                        {activeMessage.instagramLabel}
-                      </a>
-                    </>
-                  )}
-                </>
-              ) : activeMessage.link ? (
-                <>
-                  {activeMessage.content} <a
-                    href={activeMessage.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 font-semibold text-white underline transition-colors duration-200 hover:text-[#E2004C] ml-1"
-                  >
-                    
-                    {activeMessage.label}
-                  </a>
-                </>
+        <div className="flex flex-1 items-center py-16">
+          <div className="max-w-3xl">
+            <p className="mb-5 text-xs font-bold uppercase tracking-[.28em] text-[#ff7894]">Simmern · Hunsrück · Gemeinsam für die Forschung</p>
+            <h1 className="max-w-3xl text-5xl font-black leading-[.98] tracking-[-.045em] sm:text-6xl lg:text-8xl">Laufen. Rollen.<br /><span className="text-[#ff7894]">Hoffnung bewegen.</span></h1>
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl">Wir sind Tower & Friends. Eine Gemeinschaft, die beim Wings for Life World Run gemeinsam an den Start geht – für alle, die selbst nicht laufen können.</p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              {registrationOpen ? (
+                <a href={teamJoinUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center rounded-full bg-[#e51f55] px-8 font-bold text-white transition hover:bg-[#c81748]">Jetzt dem Team beitreten <span className="ml-3" aria-hidden="true">→</span></a>
               ) : (
-                activeMessage.content
+                <div className="rounded-full bg-white/15 px-7 py-4 text-center font-semibold">Anmeldung ab {formatDateShort(registrationDate)}</div>
               )}
-            </p>
+              <a href="#geschichte" className="inline-flex min-h-14 items-center justify-center rounded-full border border-white/55 px-8 font-semibold transition hover:bg-white/10">Unsere Geschichte entdecken</a>
+            </div>
+            <div className="mt-12 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/25 pt-6">
+              <div><p className="text-xs uppercase tracking-widest text-white/65">Nächster Lauf</p><p className="mt-1 text-lg font-bold">9. Mai 2027</p></div>
+              <div><p className="text-xs uppercase tracking-widest text-white/65">Start</p><p className="mt-1 text-lg font-bold">{formatDateTimeShort(raceDate).split("•")[1]?.trim() ?? "13:00 Uhr"}</p></div>
+              <div><p className="text-xs uppercase tracking-widest text-white/65">Noch</p><p className="mt-1 text-lg font-bold tabular-nums">{timeLeft.days} Tage · {String(timeLeft.hours).padStart(2,"0")}:{String(timeLeft.minutes).padStart(2,"0")}:{String(timeLeft.seconds).padStart(2,"0")}</p></div>
+            </div>
           </div>
         </div>
-
-        <div className="w-full max-w-5xl flex flex-col items-center">
-          {!registrationOpen && (
-            <p className="mb-4 text-sm text-white/70">
-              Anmeldung ab dem {formattedRegDate} geöffnet
-            </p>
-          )}
-
-          {registrationOpen ? (
-            <a
-              href={teamJoinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block bg-[#E2004C] text-white px-8 py-4 rounded-full text-lg font-bold hover:bg-[#C20041] transition-all hover:scale-105 shadow-2xl"
-            >
-              Jetzt dem Team beitreten! 🏃‍♂️
-            </a>
-          ) : (
-            <button
-              type="button"
-              disabled
-              className="inline-block bg-gray-500 text-white px-8 py-4 rounded-full text-lg font-bold cursor-not-allowed shadow-md opacity-80"
-            >
-              Jetzt dem Team beitreten! 🏃‍♂️
-            </button>
-          )}
-        </div>
+        <a href="#geschichte" className="self-start text-xs font-semibold uppercase tracking-[.25em] text-white/70 hover:text-white">Weiter entdecken ↓</a>
       </div>
-
-      <div className="flex flex-col items-center mt-16">
-  <span className="text-sm uppercase tracking-[0.4em] text-white/70">Weiter scrollen</span>
-  <div className="flex space-x-2 animate-bOUNCE" style={{ marginTop: '8px', height: '5rem' }}>
-    {[...Array(3)].map((_, index) => (
-      <svg
-        key={index}
-        className="w-8 h-8 text-white"
-        fill="none"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="2"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-      >
-        <path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-      </svg>
-    ))}
-  </div>
-</div>
-    </section>
+    </header>
   );
 }
