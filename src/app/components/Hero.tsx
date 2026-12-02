@@ -1,13 +1,16 @@
 import { useEffect, useState } from "react";
 import { teamJoinUrl, registrationDate, raceDate, formatDateShort, formatDateTimeShort } from "../constants";
 
-// Ausschließlich bereits vorhandene Teamfotos aus dem Repository verwenden.
-const localPhotos = Object.entries(import.meta.glob("../../assets/bilder/slide/*.{jpg,jpeg,png,webp}", {
+// Alle vorhandenen Headerbilder automatisch erfassen. Beim vollständigen Seitenaufruf
+// wird genau eines zufällig ausgewählt; weitere Headerbilder benötigen keine Codeänderung.
+const headerPhotos = Object.entries(import.meta.glob("../../assets/bilder/header*.{jpg,jpeg,png,webp}", {
   eager: true,
   import: "default",
   query: "?url",
 })) as Array<[string, string]>;
-const heroPhoto = localPhotos.find(([path]) => path.endsWith("/Team6.jpg"))?.[1] ?? localPhotos[0]?.[1];
+const heroPhoto = headerPhotos.length > 0
+  ? headerPhotos[Math.floor(Math.random() * headerPhotos.length)][1]
+  : undefined;
 const rotatingMessages = [
   "Beim App Run kannst du von überall auf der Welt teilnehmen – du musst nicht in Simmern sein.",
   "Gemeinsam laufen, rollen oder gehen wir für die, die es nicht können.",
