@@ -5,12 +5,6 @@ const portraitImage = Object.values(import.meta.glob("../../assets/bilder/ich.{j
   query: "?url",
 }))[0] as string | undefined;
 
-const pressImage = Object.values(import.meta.glob("../../assets/bilder/artikel_zeitung_2026.{jpg,jpeg,png,webp}", {
-  eager: true,
-  import: "default",
-  query: "?url",
-}))[0] as string | undefined;
-
 export function StorySection() {
   return (
     <section id="geschichte" className="bg-[#f4f3ef] px-5 py-20 sm:px-8 lg:py-28">
