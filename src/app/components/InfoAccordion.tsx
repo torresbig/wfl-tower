@@ -22,7 +22,7 @@ export function InfoAccordion() {
     <section className="bg-white px-5 py-20 sm:px-8 lg:py-24">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.7fr_1.3fr]">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[.25em] text-[#d91e50]">Gut zu wissen</p>
+          
           <h2 className="mt-3 text-4xl font-black tracking-tight text-[#082e45] sm:text-5xl">So funktioniert<br />der World Run.</h2>
           <p className="mt-5 max-w-sm leading-7 text-[#53636a]">Die wichtigsten Fragen zum Format, zum Catcher Car und zur Teilnahme. Öffne einfach den Punkt, der dich interessiert.</p>
         </div>
