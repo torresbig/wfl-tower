@@ -1,6 +1,6 @@
 export const teamJoinUrl = "https://www.wingsforlifeworldrun.com/de/teams/5dpLP5?join=1";
 export const registrationDate = new Date("2026-11-04T11:00:00");
-export const raceDate = new Date("2027-05-09T11:00:00");
+export const raceDate = new Date("2027-05-09T13:00:00");
 
 const monthNames = [
   "Januar",
