@@ -15,7 +15,7 @@ export function FactsSection() {
     <section id="wings-for-life" className="bg-[#f4f3ef] px-5 py-20 sm:px-8 lg:py-28">
       <div className="mx-auto max-w-7xl">
         <div className="max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-[.25em] text-[#d91e50]">Worum es geht</p>
+          
           <h2 className="mt-3 text-4xl font-black tracking-tight text-[#082e45] sm:text-6xl">Mehr als ein Lauf.</h2>
           <p className="mt-5 text-lg leading-8 text-[#53636a]">Der Wings for Life World Run verbindet Menschen auf der ganzen Welt. Sie laufen, rollen oder gehen für eine gemeinsame Mission: eine Heilung für Querschnittlähmung zu finden.</p>
         </div>
