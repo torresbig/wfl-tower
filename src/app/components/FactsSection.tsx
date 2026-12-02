@@ -10,14 +10,6 @@ const facts = [
   ["Eine weltweite Bewegung", "Menschen auf der ganzen Welt laufen, rollen und gehen gemeinsam für die Rückenmarksforschung. Jeder Beitrag zählt – unabhängig von Tempo, Strecke oder persönlicher Bestleistung."],
 ];
 
-// Jahresrückblicke mit den vom Team bestätigten Ergebnissen.
-const yearlyResults = [
-  { year: "2026", rank: "227", members: "58", distance: "662,95 km", donations: "3.458,68 €" },
-  { year: "2025", rank: "267", members: "55", distance: "661,75 km", donations: "3.103 €" },
-  { year: "2024", rank: "386", members: "41", distance: "419,97 km", donations: "2.241 €" },
-  { year: "2023", rank: "859", members: "20", distance: "193,80 km", donations: "1.695 €" },
-];
-
 const pressImage = Object.values(import.meta.glob("../../assets/bilder/artikel_zeitung_2026.{jpg,jpeg,png,webp}", {
   eager: true,
   import: "default",
@@ -73,21 +65,7 @@ export function FactsSection() {
             </div>
           </article>
 
-          <div className="mt-4 grid gap-4 sm:grid-cols-3">
-            {yearlyResults.filter((result) => result.year !== "2026").map((result) => (
-              <article key={result.year} className="rounded-xl border border-[#d9ded9] bg-white p-6 sm:p-7">
-                <div className="flex items-center justify-between">
-                  <h4 className="text-3xl font-black text-[#082e45]">{result.year}</h4>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#d91e50]">Rang #{result.rank}</span>
-                </div>
-                <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-5">
-                  <div><p className="text-xl font-bold tabular-nums text-[#082e45]">{result.members}</p><p className="mt-1 text-xs text-[#68777d]">Aktive Mitglieder</p></div>
-                  <div><p className="text-xl font-bold tabular-nums text-[#082e45]">{result.distance}</p><p className="mt-1 text-xs text-[#68777d]">Kilometer</p></div>
-                  <div className="col-span-2 border-t border-[#e5e8e4] pt-4"><p className="text-2xl font-black tabular-nums text-[#d91e50]">{result.donations}</p><p className="mt-1 text-xs text-[#68777d]">Gesammelte Spenden</p></div>
-                </div>
-              </article>
-            ))}
-          </div>
+
         </section>
 
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
