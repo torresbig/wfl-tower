@@ -34,6 +34,19 @@ export function StorySection() {
           </div>
         </div>
 
+        <section className="mt-14 grid gap-7 border-y border-[#cbd0cc] py-8 md:grid-cols-[.8fr_1.2fr] md:items-center" aria-labelledby="presse-heading">
+          <div className="flex aspect-[4/3] items-center justify-center border border-dashed border-[#9ba9a5] bg-[#e8e8e2] p-6 text-center">
+            <div>
+              <p className="text-sm font-bold text-[#082e45]">Platz für den Zeitungsartikel</p>
+              <p className="mt-2 text-xs leading-5 text-[#65747a]">Das Originalfoto aus der Zeitung wird hier ergänzt.</p>
+            </div>
+          </div>
+          <div>
+            <h3 id="presse-heading" className="text-3xl font-black tracking-tight text-[#082e45] sm:text-4xl">3.500 Euro erlaufen und errollt.</h3>
+            <p className="mt-4 leading-7 text-[#53636a]">So berichtete die regionale Presse über den Wings for Life World Run 2026. Im Artikel werden außerdem 346.527 Teilnehmer aus 192 Nationen und 173 Ländern genannt. Ein schöner Rückblick auf das, was unser Team gemeinsam erreicht hat.</p>
+          </div>
+        </section>
+
         <div className="mt-20 grid gap-10 bg-[#082e45] p-7 text-white sm:p-10 lg:grid-cols-[1fr_1fr] lg:p-14">
           <div>
             <p className="text-xs font-bold uppercase tracking-[.25em] text-[#ff7894]">Unser Treffpunkt</p>
