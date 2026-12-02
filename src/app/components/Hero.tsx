@@ -8,10 +8,26 @@ const localPhotos = Object.entries(import.meta.glob("../../assets/bilder/slide/*
   query: "?url",
 })) as Array<[string, string]>;
 const heroPhoto = localPhotos.find(([path]) => path.endsWith("/Team6.jpg"))?.[1] ?? localPhotos[0]?.[1];
+const rotatingMessages = [
+  "Beim App Run kannst du von überall auf der Welt teilnehmen – du musst nicht in Simmern sein.",
+  "Gemeinsam laufen, rollen oder gehen wir für die, die es nicht können.",
+  "100 % der Startgebühren und Spenden fließen in die Forschung.",
+  "Das Catcher Car startet 30 Minuten nach dir und wird immer schneller.",
+  "Du möchtest nicht mitlaufen? Du kannst Tower & Friends auch mit einer Spende unterstützen.",
+  "Unser Treffen in Simmern ist privat. Jeder nimmt eigenverantwortlich am World Run teil.",
+];
 
 export function Hero() {
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  const [messageIndex, setMessageIndex] = useState(0);
   const registrationOpen = new Date() >= registrationDate;
+
+  useEffect(() => {
+    const messageTimer = window.setInterval(() => {
+      setMessageIndex((current) => (current + 1) % rotatingMessages.length);
+    }, 5500);
+    return () => window.clearInterval(messageTimer);
+  }, []);
 
   useEffect(() => {
     const update = () => {
@@ -49,6 +65,7 @@ export function Hero() {
             
             <h1 className="max-w-3xl text-5xl font-black leading-[.98] tracking-[-.045em] sm:text-6xl lg:text-8xl">Laufen. Rollen.<br /><span className="text-[#ff7894]">Hoffnung bewegen.</span></h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl">Wir sind Tower & Friends. Eine Gemeinschaft, die beim Wings for Life World Run gemeinsam an den Start geht – für alle, die selbst nicht laufen können.</p>
+            <p aria-live="polite" className="mt-5 min-h-12 max-w-xl border-l-2 border-[#ff7894] pl-4 text-sm leading-6 text-white/75">{rotatingMessages[messageIndex]}</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               {registrationOpen ? (
                 <a href={teamJoinUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center rounded-md bg-[#e51f55] px-8 font-bold text-white transition hover:bg-[#c81748]">Jetzt dem Team beitreten <span className="ml-3" aria-hidden="true">→</span></a>
