@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { teamJoinUrl, registrationDate, raceDate, formatDateShort, formatDateTimeShort } from "../constants";
+import wingsForLifeLogo from "../../assets/bilder/logo_trans.png";
 
 // Alle vorhandenen Headerbilder automatisch erfassen. Beim vollständigen Seitenaufruf
 // wird genau eines zufällig ausgewählt; weitere Headerbilder benötigen keine Codeänderung.
@@ -66,7 +67,16 @@ export function Hero() {
         <div className="flex flex-1 items-center py-12 md:py-16">
           <div className="flex w-full flex-col gap-8 md:flex-row md:items-center md:gap-12">
             <div className="order-2 min-w-0 max-w-3xl flex-1 md:order-1">
-              <h1 className="max-w-3xl text-5xl font-black leading-[.98] tracking-[-.045em] sm:text-6xl lg:text-8xl">Laufen. Rollen.<br /><span className="text-[#ff7894]">Hoffnung bewegen.</span></h1>
+              {/* Auf Mobilgeräten steht das Logo kompakt neben der Überschrift. */}
+              <div className="flex items-start gap-3 md:block">
+                <h1 className="min-w-0 max-w-3xl flex-1 text-4xl font-black leading-[.98] tracking-[-.045em] sm:text-6xl lg:text-8xl">Laufen. Rollen.<br /><span className="text-[#ff7894]">Hoffnung bewegen.</span></h1>
+                <img
+                  src={wingsForLifeLogo}
+                  alt="Wings for Life World Run"
+                  className="mt-1 block w-[76px] shrink-0 drop-shadow-2xl sm:w-[88px] md:hidden"
+                  loading="eager"
+                />
+              </div>
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl">Wir sind Tower & Friends. Eine Gemeinschaft, die beim Wings for Life World Run gemeinsam an den Start geht – für alle, die selbst nicht laufen können.</p>
               <p aria-live="polite" className="mt-5 min-h-12 max-w-xl border-l-2 border-[#ff7894] pl-4 text-sm leading-6 text-white/75">{rotatingMessages[messageIndex]}</p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -84,17 +94,14 @@ export function Hero() {
               </div>
             </div>
 
-            {/* Offizielles Wings for Life World Run Logo; auf Mobilgeräten rechts oberhalb des Textes. */}
-            <div className="order-1 flex w-full justify-end md:order-2 md:w-[30%] md:shrink-0 md:justify-center">
-              <div className="w-40 rounded-2xl bg-white p-3 shadow-2xl sm:w-48 md:w-full md:max-w-[340px] md:p-4">
-                <img
-                  src="https://a.storyblok.com/f/254765/3508x2481/e2f994504e/logo-png.png"
-                  alt="Wings for Life World Run"
-                  className="block h-auto w-full"
-                  loading="eager"
-                  fetchPriority="high"
-                />
-              </div>
+            {/* Desktop-Position bleibt rechts; nur die weiße Kachel wird entfernt. */}
+            <div className="order-1 hidden w-[30%] shrink-0 justify-center md:order-2 md:flex">
+              <img
+                src={wingsForLifeLogo}
+                alt="Wings for Life World Run"
+                className="block h-auto w-full max-w-[308px] drop-shadow-2xl"
+                loading="eager"
+              />
             </div>
           </div>
         </div>
