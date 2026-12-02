@@ -1,3 +1,16 @@
+// Persönliches Porträt und Pressefoto werden direkt aus dem Bilder-Ordner geladen.
+const portraitImage = Object.values(import.meta.glob("../../assets/bilder/ich.{jpg,jpeg,png,webp}", {
+  eager: true,
+  import: "default",
+  query: "?url",
+}))[0] as string | undefined;
+
+const pressImage = Object.values(import.meta.glob("../../assets/bilder/artikel_zeitung_2026.{jpg,jpeg,png,webp}", {
+  eager: true,
+  import: "default",
+  query: "?url",
+}))[0] as string | undefined;
+
 export function StorySection() {
   return (
     <section id="geschichte" className="bg-[#f4f3ef] px-5 py-20 sm:px-8 lg:py-28">
@@ -9,14 +22,12 @@ export function StorySection() {
 
         <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-start">
           <div>
-            <div className="relative block w-full overflow-hidden bg-[#dce2e1] text-left">
-              <div className="flex aspect-[4/5] flex-col items-center justify-center border border-dashed border-[#71858c] bg-[#e2e7e4] px-8 text-center">
-                <span className="text-6xl font-black tracking-tight text-[#0a344b]/20">TS</span>
-                <span className="mt-5 text-sm font-bold uppercase tracking-[.18em] text-[#0a344b]">Platz für dein Porträt</span>
-                <span className="mt-2 max-w-xs text-sm leading-relaxed text-[#415762]">Hier kommt später ein persönliches Foto von Thomas hin. Der Platzhalter lässt sich dann einfach ersetzen.</span>
-                </div>
-            </div>
-            <p className="mt-3 text-xs text-[#66747a]">Persönliches Foto folgt.</p>
+            {portraitImage ? (
+              <img src={portraitImage} alt="Thomas von Tower & Friends" className="aspect-[4/5] w-full object-cover object-center" />
+            ) : (
+              <div className="flex aspect-[4/5] items-center justify-center bg-[#e2e7e4] text-sm text-[#415762]">Porträt wird geladen</div>
+            )}
+            <p className="mt-3 text-xs text-[#66747a]">Thomas – Initiator von Tower & Friends.</p>
           </div>
 
           <div className="pt-1">
@@ -51,11 +62,12 @@ export function StorySection() {
         </div>
 
         <section className="mt-14 grid gap-7 border-y border-[#cbd0cc] py-8 md:grid-cols-[.8fr_1.2fr] md:items-center" aria-labelledby="presse-heading">
-          <div className="flex aspect-[4/3] items-center justify-center border border-dashed border-[#9ba9a5] bg-[#e8e8e2] p-6 text-center">
-            <div>
-              <p className="text-sm font-bold text-[#082e45]">Platz für den Zeitungsartikel</p>
-              <p className="mt-2 text-xs leading-5 text-[#65747a]">Das Originalfoto aus der Zeitung wird hier ergänzt.</p>
-            </div>
+          <div className="overflow-hidden bg-[#e8e8e2]">
+            {pressImage ? (
+              <img src={pressImage} alt="Zeitungsartikel über Tower & Friends: 3.500 Euro erlaufen und errollt" className="h-full max-h-[560px] w-full object-contain object-center" loading="lazy" />
+            ) : (
+              <div className="flex aspect-[4/3] items-center justify-center p-6 text-sm text-[#65747a]">Zeitungsartikel wird geladen</div>
+            )}
           </div>
           <div>
             <h3 id="presse-heading" className="text-3xl font-black tracking-tight text-[#082e45] sm:text-4xl">3.500 Euro erlaufen und errollt.</h3>
