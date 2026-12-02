@@ -12,6 +12,13 @@ const pastYearResults = [
   { year: "2023", rank: "859", members: "20", distance: "193,80 km", donations: "1.695 €" },
 ];
 
+// Zeitungsbericht zum Team-Ergebnis 2026.
+const pressImage = Object.values(import.meta.glob("../../assets/bilder/artikel_zeitung_2026.{jpg,jpeg,png,webp}", {
+  eager: true,
+  import: "default",
+  query: "?url",
+}))[0] as string | undefined;
+
 export function StorySection() {
   return (
     <section id="geschichte" className="bg-[#f4f3ef] px-5 py-20 sm:px-8 lg:py-28">
@@ -41,11 +48,52 @@ export function StorySection() {
           </div>
         </div>
 
-        <section className="mt-14 border-t border-[#cbd0cc] pt-8" aria-labelledby="past-results-heading">
+        <section className="mt-14 border-t border-[#cbd0cc] pt-8" aria-labelledby="annual-results-heading">
+          <div className="mb-6 max-w-3xl">
+            <p className="text-xs font-bold uppercase tracking-[.2em] text-[#d91e50]">Unsere Entwicklung seit 2021</p>
+            <h3 id="annual-results-heading" className="mt-2 text-2xl font-black tracking-tight text-[#082e45] sm:text-3xl">Unsere Jahresergebnisse</h3>
+            <p className="mt-3 leading-7 text-[#53636a]">Tower & Friends ist 2021 gestartet. Hier findest du die Ergebnisse der Jahre, für die uns vollständige und bestätigte Zahlen vorliegen.</p>
+          </div>
+
+          <article className="overflow-hidden rounded-xl border border-[#d9ded9] bg-white shadow-[0_2px_12px_rgba(8,46,69,0.045)]">
+            <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#e5e8e4] px-5 py-4 sm:px-7">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[.2em] text-[#d91e50]">Aktuellstes Ergebnis</p>
+                <h4 className="mt-1 text-4xl font-black tracking-tight text-[#082e45] sm:text-5xl">2026</h4>
+              </div>
+              <p className="text-sm font-semibold text-[#53636a]">Globaler Teamrang <span className="ml-1 text-xl font-black tabular-nums text-[#082e45]">#227</span></p>
+            </div>
+            <div className="grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)]">
+              <div className="grid grid-cols-2 gap-x-5 gap-y-6 p-5 sm:gap-x-8 sm:p-7 lg:content-center lg:p-8">
+                <div className="border-l-2 border-[#d91e50] pl-4">
+                  <p className="text-3xl font-black tabular-nums text-[#082e45] sm:text-4xl">58</p>
+                  <p className="mt-1 text-sm text-[#68777d]">Aktive Mitglieder</p>
+                </div>
+                <div className="border-l-2 border-[#d91e50] pl-4">
+                  <p className="text-3xl font-black tabular-nums text-[#082e45] sm:text-4xl">662,95</p>
+                  <p className="mt-1 text-sm text-[#68777d]">Gemeinsam erreichte Kilometer</p>
+                </div>
+                <div className="col-span-2 border-t border-[#e5e8e4] pt-4">
+                  <p className="text-3xl font-black tabular-nums text-[#d91e50] sm:text-4xl">3.458,68 €</p>
+                  <p className="mt-1 text-sm text-[#68777d]">Gesammelte Spenden</p>
+                </div>
+              </div>
+              <div className="flex min-h-[240px] items-center justify-center bg-[#f0f0eb] p-4 sm:p-5 lg:min-h-[320px]">
+                {pressImage ? (
+                  <img src={pressImage} alt="Zeitungsbericht über den Wings for Life World Run und Tower & Friends 2026" className="max-h-[440px] w-full object-contain" loading="lazy" />
+                ) : (
+                  <p className="p-8 text-center text-sm text-[#65747a]">Der Zeitungsartikel zum Jahresrückblick 2026 wird hier angezeigt.</p>
+                )}
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section className="mt-5" aria-labelledby="past-results-heading">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[.2em] text-[#d91e50]">Unsere bisherigen Ergebnisse</p>
-              <h3 id="past-results-heading" className="mt-2 text-2xl font-black tracking-tight text-[#082e45] sm:text-3xl">Die Jahre davor</h3>
+              <p className="text-xs font-bold uppercase tracking-[.2em] text-[#d91e50]">Frühere Jahre</p>
+              <h3 id="past-results-heading" className="mt-2 text-2xl font-black tracking-tight text-[#082e45] sm:text-3xl">2025, 2024 und 2023</h3>
             </div>
             <p className="text-xs text-[#68777d]">Weitere Zahlen folgen.</p>
           </div>
