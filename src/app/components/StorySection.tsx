@@ -5,6 +5,13 @@ const portraitImage = Object.values(import.meta.glob("../../assets/bilder/ich.{j
   query: "?url",
 }))[0] as string | undefined;
 
+// Frühere Jahresergebnisse mit den vom Team bestätigten Zahlen.
+const pastYearResults = [
+  { year: "2025", rank: "267", members: "55", distance: "661,75 km", donations: "3.103 €" },
+  { year: "2024", rank: "386", members: "41", distance: "419,97 km", donations: "2.241 €" },
+  { year: "2023", rank: "859", members: "20", distance: "193,80 km", donations: "1.695 €" },
+];
+
 export function StorySection() {
   return (
     <section id="geschichte" className="bg-[#f4f3ef] px-5 py-20 sm:px-8 lg:py-28">
@@ -33,6 +40,31 @@ export function StorySection() {
             </div>
           </div>
         </div>
+
+        <section className="mt-14 border-t border-[#cbd0cc] pt-8" aria-labelledby="past-results-heading">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[.2em] text-[#d91e50]">Unsere bisherigen Ergebnisse</p>
+              <h3 id="past-results-heading" className="mt-2 text-2xl font-black tracking-tight text-[#082e45] sm:text-3xl">Die Jahre davor</h3>
+            </div>
+            <p className="text-xs text-[#68777d]">Weitere Zahlen folgen.</p>
+          </div>
+          <div className="grid gap-3 md:grid-cols-3">
+            {pastYearResults.map((result) => (
+              <article key={result.year} className="rounded-lg border border-[#d9ded9] bg-white px-4 py-4 sm:px-5">
+                <div className="flex items-center justify-between border-b border-[#e5e8e4] pb-2">
+                  <h4 className="text-2xl font-black tabular-nums text-[#082e45]">{result.year}</h4>
+                  <span className="text-xs font-semibold text-[#d91e50]">Rang #{result.rank}</span>
+                </div>
+                <div className="mt-3 grid grid-cols-3 gap-2">
+                  <div><p className="text-lg font-bold tabular-nums text-[#082e45]">{result.members}</p><p className="text-[11px] leading-tight text-[#68777d]">Mitglieder</p></div>
+                  <div><p className="text-lg font-bold tabular-nums text-[#082e45]">{result.distance.replace(" km", "")}</p><p className="text-[11px] leading-tight text-[#68777d]">Kilometer</p></div>
+                  <div><p className="text-lg font-bold tabular-nums text-[#d91e50]">{result.donations}</p><p className="text-[11px] leading-tight text-[#68777d]">Spenden</p></div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
 
         <div className="mt-20 grid gap-10 bg-[#082e45] p-7 text-white sm:p-10 lg:grid-cols-[1fr_1fr] lg:p-14">
           <div>
