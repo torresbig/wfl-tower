@@ -35,31 +35,41 @@ export function FactsSection() {
         </div>
         <section className="mt-20 border-t border-[#cbd0cc] pt-12" aria-labelledby="annual-results-heading">
           <div className="mb-9 max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-[.22em] text-[#d91e50]">Unsere Entwicklung</p>
-            <h3 id="annual-results-heading" className="mt-3 text-3xl font-black tracking-tight text-[#082e45] sm:text-4xl">Vier Jahre. Ein gemeinsames Ziel.</h3>
-            <p className="mt-4 leading-7 text-[#53636a]">Die Jahresrückblicke zeigen, was Tower & Friends gemeinsam erreicht hat – von der Teamgröße über die gelaufene Strecke bis zu den gesammelten Spenden.</p>
+            <p className="text-xs font-bold uppercase tracking-[.22em] text-[#d91e50]">Unsere Entwicklung seit 2021</p>
+            <h3 id="annual-results-heading" className="mt-3 text-3xl font-black tracking-tight text-[#082e45] sm:text-4xl">Gemeinsam Jahr für Jahr mehr bewegen.</h3>
+            <p className="mt-4 leading-7 text-[#53636a]">Tower & Friends ist 2021 gestartet. Hier zeigen wir die Jahresergebnisse, für die uns vollständige und bestätigte Zahlen vorliegen. Die Entwicklung begann schon früher – die Übersicht wird mit weiteren Jahresdaten ergänzt.</p>
           </div>
 
-          <article className="grid overflow-hidden rounded-2xl bg-[#082e45] text-white lg:grid-cols-[.9fr_1.1fr]">
-            <div className="flex flex-col justify-center p-7 sm:p-9 lg:p-11">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-[.2em] text-[#ff9ab0]">Jahresrückblick</span>
-                <span className="font-mono text-5xl font-black">2026</span>
+          <article className="overflow-hidden rounded-2xl border border-[#d9ded9] bg-white shadow-[0_2px_12px_rgba(8,46,69,0.045)]">
+            <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#e5e8e4] px-6 py-5 sm:px-8">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[.2em] text-[#d91e50]">Aktuellstes Ergebnis</p>
+                <h4 className="mt-1 text-4xl font-black tracking-tight text-[#082e45] sm:text-5xl">2026</h4>
               </div>
-              <p className="mt-5 text-sm text-white/65">Globaler Teamrang</p>
-              <p className="mt-1 text-4xl font-black tabular-nums">#227</p>
-              <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-6">
-                <div><p className="text-2xl font-bold tabular-nums">58</p><p className="mt-1 text-xs text-white/65">Aktive Mitglieder</p></div>
-                <div><p className="text-2xl font-bold tabular-nums">662,95</p><p className="mt-1 text-xs text-white/65">Kilometer</p></div>
-                <div className="col-span-2"><p className="text-3xl font-black tabular-nums text-[#ff9ab0]">3.458,68 €</p><p className="mt-1 text-xs text-white/65">Eingenommene Spenden</p></div>
-              </div>
+              <p className="text-sm font-semibold text-[#53636a]">Globaler Teamrang <span className="ml-1 text-xl font-black tabular-nums text-[#082e45]">#227</span></p>
             </div>
-            <div className="flex min-h-[260px] items-center justify-center bg-[#e8e8e2] p-3 sm:p-5">
-              {pressImage ? (
-                <img src={pressImage} alt="Zeitungsbericht über den Wings for Life World Run und Tower & Friends 2026" className="max-h-[520px] w-full object-contain" loading="lazy" />
-              ) : (
-                <p className="p-8 text-center text-sm text-[#65747a]">Der Zeitungsartikel zum Jahresrückblick 2026 wird hier angezeigt.</p>
-              )}
+            <div className="grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)]">
+              <div className="grid grid-cols-2 gap-x-5 gap-y-7 p-6 sm:gap-x-8 sm:gap-y-8 sm:p-8 lg:content-center lg:p-10">
+                <div className="border-l-2 border-[#d91e50] pl-4">
+                  <p className="text-3xl font-black tabular-nums text-[#082e45] sm:text-4xl">58</p>
+                  <p className="mt-1 text-sm text-[#68777d]">Aktive Mitglieder</p>
+                </div>
+                <div className="border-l-2 border-[#d91e50] pl-4">
+                  <p className="text-3xl font-black tabular-nums text-[#082e45] sm:text-4xl">662,95</p>
+                  <p className="mt-1 text-sm text-[#68777d]">Gemeinsam erreichte Kilometer</p>
+                </div>
+                <div className="col-span-2 border-t border-[#e5e8e4] pt-5">
+                  <p className="text-3xl font-black tabular-nums text-[#d91e50] sm:text-4xl">3.458,68 €</p>
+                  <p className="mt-1 text-sm text-[#68777d]">Gesammelte Spenden</p>
+                </div>
+              </div>
+              <div className="flex min-h-[280px] items-center justify-center bg-[#f0f0eb] p-4 sm:p-6 lg:min-h-[360px]">
+                {pressImage ? (
+                  <img src={pressImage} alt="Zeitungsbericht über den Wings for Life World Run und Tower & Friends 2026" className="max-h-[500px] w-full object-contain" loading="lazy" />
+                ) : (
+                  <p className="p-8 text-center text-sm text-[#65747a]">Der Zeitungsartikel zum Jahresrückblick 2026 wird hier angezeigt.</p>
+                )}
+              </div>
             </div>
           </article>
 
@@ -73,7 +83,7 @@ export function FactsSection() {
                 <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-5">
                   <div><p className="text-xl font-bold tabular-nums text-[#082e45]">{result.members}</p><p className="mt-1 text-xs text-[#68777d]">Aktive Mitglieder</p></div>
                   <div><p className="text-xl font-bold tabular-nums text-[#082e45]">{result.distance}</p><p className="mt-1 text-xs text-[#68777d]">Kilometer</p></div>
-                  <div className="col-span-2 border-t border-[#e5e8e4] pt-4"><p className="text-2xl font-black tabular-nums text-[#d91e50]">{result.donations}</p><p className="mt-1 text-xs text-[#68777d]">Eingenommene Spenden</p></div>
+                  <div className="col-span-2 border-t border-[#e5e8e4] pt-4"><p className="text-2xl font-black tabular-nums text-[#d91e50]">{result.donations}</p><p className="mt-1 text-xs text-[#68777d]">Gesammelte Spenden</p></div>
                 </div>
               </article>
             ))}
