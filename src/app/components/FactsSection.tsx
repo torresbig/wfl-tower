@@ -12,7 +12,7 @@ const facts = [
 
 // Jahresrückblicke mit den vom Team bestätigten Ergebnissen.
 const yearlyResults = [
-  { year: "2026", rank: "227", members: "58", distance: "662,95 km", donations: "3.458,68 €", featured: true },
+  { year: "2026", rank: "227", members: "58", distance: "662,95 km", donations: "3.458,68 €" },
   { year: "2025", rank: "267", members: "55", distance: "661,75 km", donations: "3.103 €" },
   { year: "2024", rank: "386", members: "41", distance: "419,97 km", donations: "2.241 €" },
   { year: "2023", rank: "859", members: "20", distance: "193,80 km", donations: "1.695 €" },
@@ -64,7 +64,7 @@ export function FactsSection() {
           </article>
 
           <div className="mt-4 grid gap-4 sm:grid-cols-3">
-            {yearlyResults.filter((result) => !result.featured).map((result) => (
+            {yearlyResults.filter((result) => result.year !== "2026").map((result) => (
               <article key={result.year} className="rounded-xl border border-[#d9ded9] bg-white p-6 sm:p-7">
                 <div className="flex items-center justify-between">
                   <h4 className="text-3xl font-black text-[#082e45]">{result.year}</h4>
