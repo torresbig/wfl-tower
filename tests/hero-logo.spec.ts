@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("Wings for Life logo loads and fits the desktop hero on the right", async ({ page }) => {
+test("Wings for Life logo loads in the desktop hero without a background tile", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
@@ -16,7 +16,7 @@ test("Wings for Life logo loads and fits the desktop hero on the right", async (
   expect(await page.locator("body").evaluate((body) => body.scrollWidth)).toBeLessThanOrEqual(1440);
 });
 
-test("Wings for Life logo remains visible and right-aligned on mobile", async ({ page }) => {
+test("Wings for Life logo sits compactly beside the heading on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
@@ -28,7 +28,8 @@ test("Wings for Life logo remains visible and right-aligned on mobile", async ({
   const headingBox = await page.getByRole("heading", { name: /Laufen\. Rollen\. Hoffnung bewegen\./ }).boundingBox();
   expect(logoBox).not.toBeNull();
   expect(headingBox).not.toBeNull();
-  expect(logoBox!.x + logoBox!.width).toBeGreaterThan(350);
-  expect(headingBox!.y).toBeGreaterThan(logoBox!.y + logoBox!.height);
+  expect(logoBox!.x).toBeGreaterThanOrEqual(headingBox!.x + headingBox!.width);
+  expect(logoBox!.y).toBeLessThan(headingBox!.y + headingBox!.height);
+  expect(logoBox!.y + logoBox!.height).toBeGreaterThan(headingBox!.y);
   expect(await page.locator("body").evaluate((body) => body.scrollWidth)).toBeLessThanOrEqual(390);
 });
