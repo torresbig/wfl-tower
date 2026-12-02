@@ -1,131 +1,38 @@
-import { Heart, Globe, Clock, Smartphone, Target, TrendingUp, DollarSign, Instagram } from "lucide-react";
+import { Instagram } from "lucide-react";
 
-type Fact = {
-  icon: typeof Heart;
-  title: string;
-  content: string;
-  email?: string;
-  instagramText?: string;
-  instagramLink?: string;
-  instagramLabel?: string;
-};
-
-const facts: Fact[] = [
-  {
-    icon: Heart,
-    title: "100% für die Forschung",
-    content: "Jeder gespendete Euro fließt direkt in die Forschung zur Heilung von Querschnittlähmung",
-  },
-  {
-    icon: Globe,
-    title: "Weltweites Event",
-    content: "Der Lauf findet weltweit zur gleichen Zeit statt - in Deutschland um 13:00 Uhr",
-  },
-  {
-    icon: Clock,
-    title: "Das Catcher Car",
-    content: "Startet 30 Minuten nach dir und wird immer schneller - es holt jeden ein!",
-  },
-  {
-    icon: Smartphone,
-    title: "App erforderlich",
-    content: "Die offizielle App trackt deinen Lauf und kommentiert live - ohne App keine Teilnahme",
-  },
-  {
-    icon: Target,
-    title: "Jeder Meter zählt",
-    content: "Egal ob 5 km oder 50 km - jeder Laufmeter setzt ein Zeichen",
-  },
-  {
-    icon: TrendingUp,
-    title: "unser Team Impact 2026",
-    content: "Team Tower & Friends hatte 2026 unglaubliche 67 aktive Läufer (12 mehr als 2025) und über 3.300 € Spenden gesammelt!",
-  },
-  {
-    icon: TrendingUp,
-    title: "weltweiter Impact 2026",
-    content: "346.526 Teilnehmer (+35.807) weltweit sammelten insgesamt 9,2 Millionen (+ 500k Euro für die Rückenmarksforschung!",
-  },
-  {
-    icon: DollarSign,
-    title: "Spenden statt Laufen?",
-    content: "Du kannst nicht laufen? Kein Problem! Unterstütze uns finanziell.",
-    email: "wfl_tower@t-online.de",
-    instagramText: " oder auf Instagram an ",
-    instagramLink: "https://www.instagram.com/thomas_sborn/",
-    instagramLabel: "@thomas_sborn",
-  },
-  {
-    icon: Target,
-    title: "privates Event",
-    content: "Jeder Teilnehmer nimmt auf eigene Gefahr am \"Wings for Life World Run\" teil. Unser Team trifft sich nur, um privat zusammen zu laufen und Spaß zu haben. Dies ist kein offizielles Event!",
-  },
+const facts = [
+  ["100 % für die Forschung", "Die Startgebühren und Spenden fließen direkt in die Forschung zur Heilung von Querschnittlähmung."],
+  ["Ein Lauf. Die ganze Welt.", "Alle Teilnehmer starten weltweit zur gleichen Zeit. Beim App Run kannst du von überall teilnehmen."],
+  ["Das Catcher Car", "Es startet 30 Minuten nach dem Lauf und wird kontinuierlich schneller. Wenn es dich einholt, ist dein Lauf beendet."],
+  ["Die App gehört dazu", "Die offizielle Wings for Life World Run App zeichnet deine Aktivität auf und begleitet dich während des Laufs."],
+  ["Jeder Meter zählt", "Es gibt keine feste Ziellinie. Du läufst, rollst oder gehst so weit, wie du kannst."],
+  ["Tower & Friends 2026", "67 aktive Teilnehmer – 12 mehr als 2025. Laut unserem Pressebericht kamen knapp 3.500 € für die Rückenmarksforschung zusammen."],
+  ["Weltweiter Impact 2026", "346.527 Teilnehmer aus 192 Nationen in 173 Ländern – so steht es im Zeitungsbericht über den Lauf 2026."],
 ];
-
-const renderFactContent = (fact: Fact) => {
-  if (fact.email || fact.instagramLink) {
-    return (
-      <>
-        {fact.content}{" "}
-        {fact.email && (
-          <a
-            href={`mailto:${fact.email}`}
-            className="font-semibold text-[#E2004C] hover:text-[#C20041] underline transition-colors"
-          >
-            {fact.email}
-          </a>
-        )}
-        {fact.instagramLink && (
-          <>
-            {fact.instagramText}
-            <a
-              href={fact.instagramLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-semibold text-[#E2004C] hover:text-[#C20041] underline transition-colors"
-            >
-              <Instagram className="w-4 h-4" />
-              {fact.instagramLabel}
-            </a>
-          </>
-        )}
-      </>
-    );
-  }
-
-  return fact.content;
-};
-
 
 export function FactsSection() {
   return (
-    <section className="py-20 px-4 bg-gradient-to-b from-gray-50 to-white">
-      <div className="max-w-7xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 text-gray-900">
-          Wings for Life World Run
-        </h2>
-        <p className="text-center text-xl text-gray-600 mb-16 max-w-3xl mx-auto">
-          Ein Lauf, bei dem 100% deiner Startgebühr in die Rückenmarksforschung fließt
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {facts.map((fact, index) => (
-            <div
-              key={index}
-              className="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-shadow border-2 border-[#003056]/10 hover:scale-[1.02]"
-            >
-              <div className="flex items-center mb-4">
-                <div className="bg-[#E2004C]/10 p-3 rounded-lg">
-                  <fact.icon className="w-8 h-8 text-[#E2004C]" />
-                </div>
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-[#003056]">{fact.title}</h3>
-              <p className="text-gray-600 leading-relaxed">
-                {renderFactContent(fact)}
-              </p>
-            </div>
+    <section id="wings-for-life" className="bg-[#f4f3ef] px-5 py-20 sm:px-8 lg:py-28">
+      <div className="mx-auto max-w-7xl">
+        <div className="max-w-3xl">
+          <p className="text-xs font-bold uppercase tracking-[.25em] text-[#d91e50]">Worum es geht</p>
+          <h2 className="mt-3 text-4xl font-black tracking-tight text-[#082e45] sm:text-6xl">Mehr als ein Lauf.</h2>
+          <p className="mt-5 text-lg leading-8 text-[#53636a]">Der Wings for Life World Run verbindet Menschen auf der ganzen Welt. Sie laufen, rollen oder gehen für eine gemeinsame Mission: eine Heilung für Querschnittlähmung zu finden.</p>
+        </div>
+        <div className="mt-14 grid gap-x-10 gap-y-9 md:grid-cols-2 lg:grid-cols-3">
+          {facts.map(([title, content], index) => (
+            <article key={title} className="border-t border-[#aeb9b6] pt-5">
+              <p className="text-xs font-bold tabular-nums text-[#d91e50]">0{index + 1}</p>
+              <h3 className="mt-3 text-xl font-bold text-[#082e45]">{title}</h3>
+              <p className="mt-3 leading-7 text-[#53636a]">{content}</p>
+            </article>
           ))}
         </div>
+        <div className="mt-14 grid gap-8 border-t border-[#cbd0cc] pt-8 md:grid-cols-2">
+          <div><h3 className="text-xl font-bold text-[#082e45]">Du möchtest lieber spenden?</h3><p className="mt-2 leading-7 text-[#53636a]">Auch ohne Teilnahme kannst du die Mission unterstützen. Schreib uns gerne.</p><a className="mt-4 inline-block border-b border-[#d91e50] pb-1 font-semibold text-[#d91e50]" href="mailto:wfl_tower@t-online.de">wfl_tower@t-online.de</a></div>
+          <div><h3 className="text-xl font-bold text-[#082e45]">Bleib in Verbindung</h3><p className="mt-2 leading-7 text-[#53636a]">Weitere Einblicke und Neuigkeiten findest du auf Instagram.</p><a className="mt-4 inline-flex items-center gap-2 border-b border-[#d91e50] pb-1 font-semibold text-[#d91e50]" href="https://www.instagram.com/thomas_sborn/" target="_blank" rel="noopener noreferrer"><Instagram size={17} /> @thomas_sborn</a></div>
+        </div>
+        <p className="mt-10 max-w-4xl text-xs leading-5 text-[#6c797d]">Hinweis: Tower & Friends ist eine private Gruppe. Jeder nimmt eigenverantwortlich am Wings for Life World Run teil. Das gemeinsame Treffen in Simmern ist keine offizielle Veranstaltung.</p>
       </div>
     </section>
   );
