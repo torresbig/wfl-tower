@@ -6,9 +6,13 @@ const galleryImages = Object.entries(import.meta.glob("../../assets/bilder/slide
   query: "?url",
 })) as Array<[string, string]>;
 
+const INITIAL_VISIBLE_IMAGES = 5;
+
 export function ImageSlideshow() {
   const [activeImage, setActiveImage] = useState<number | null>(null);
+  const [showAllImages, setShowAllImages] = useState(false);
   const images = galleryImages.map(([path, src]) => ({ path, src })).sort((a, b) => a.path.localeCompare(b.path));
+  const visibleImages = showAllImages ? images : images.slice(0, INITIAL_VISIBLE_IMAGES);
 
   useEffect(() => {
     if (activeImage === null) return;
@@ -35,14 +39,46 @@ export function ImageSlideshow() {
           </div>
           <p className="max-w-sm text-sm leading-6 text-[#68777d]">Echte Momente von Tower & Friends. Alle Bilder stammen aus unserem eigenen Teamarchiv.</p>
         </div>
-        <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
-          {images.map((image, index) => (
-            <button key={image.path} type="button" onClick={() => setActiveImage(index)} className="group mb-4 block w-full break-inside-avoid overflow-hidden bg-[#eef0ed] text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-[#d91e50]" aria-label={`Teamfoto ${index + 1} vergrößern`}>
-              <img src={image.src} alt={`Tower & Friends – Teamfoto ${index + 1}`} loading="lazy" decoding="async" className="h-auto w-full transition duration-500 group-hover:scale-[1.025]" />
-              <span className="sr-only">Bild vergrößern</span>
-            </button>
-          ))}
+
+        <div className="relative">
+          <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
+            {visibleImages.map((image) => {
+              const index = images.findIndex((entry) => entry.path === image.path);
+              return (
+                <button key={image.path} type="button" onClick={() => setActiveImage(index)} className="group mb-4 block w-full break-inside-avoid overflow-hidden bg-[#eef0ed] text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-[#d91e50]" aria-label={`Teamfoto ${index + 1} vergrößern`}>
+                  <img src={image.src} alt={`Tower & Friends – Teamfoto ${index + 1}`} loading="lazy" decoding="async" className="h-auto w-full transition duration-500 group-hover:scale-[1.025]" />
+                  <span className="sr-only">Bild vergrößern</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {!showAllImages && images.length > INITIAL_VISIBLE_IMAGES && (
+            <div className="absolute inset-x-0 bottom-0 flex h-48 items-end justify-center bg-gradient-to-t from-white via-white/95 to-transparent pb-2">
+              <button
+                type="button"
+                onClick={() => setShowAllImages(true)}
+                aria-expanded={false}
+                className="border border-[#082e45] bg-white px-7 py-3 text-sm font-bold text-[#082e45] transition hover:bg-[#082e45] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d91e50]"
+              >
+                Alle {images.length} Bilder ansehen
+              </button>
+            </div>
+          )}
         </div>
+
+        {showAllImages && images.length > INITIAL_VISIBLE_IMAGES && (
+          <div className="mt-8 text-center">
+            <button
+              type="button"
+              onClick={() => setShowAllImages(false)}
+              aria-expanded={true}
+              className="border border-[#082e45] px-7 py-3 text-sm font-bold text-[#082e45] transition hover:bg-[#082e45] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d91e50]"
+            >
+              Galerie einklappen
+            </button>
+          </div>
+        )}
       </div>
 
       {activeImage !== null && images[activeImage] && (
