@@ -6,8 +6,8 @@ const facts = [
   ["Das Catcher Car", "Es startet 30 Minuten nach dem Lauf und wird kontinuierlich schneller. Wenn es dich einholt, ist dein Lauf beendet."],
   ["Die App gehört dazu", "Die offizielle Wings for Life World Run App zeichnet deine Aktivität auf und begleitet dich während des Laufs."],
   ["Jeder Meter zählt", "Es gibt keine feste Ziellinie. Du läufst, rollst oder gehst so weit, wie du kannst."],
-  ["Tower & Friends 2026", "67 aktive Teilnehmer – 12 mehr als 2025. Laut unserem Pressebericht kamen knapp 3.500 € für die Rückenmarksforschung zusammen."],
-  ["Weltweiter Impact 2026", "346.527 Teilnehmer aus 192 Nationen in 173 Ländern – so steht es im Zeitungsbericht über den Lauf 2026."],
+  ["Unser Wachstum", "2025 waren 55 Menschen aus unserem Team aktiv, 2026 bereits 67 – ein Plus von 12 Teilnehmern. Auch die Spendensumme stieg von über 3.000 € auf über 3.300 €; der Pressebericht nennt knapp 3.500 €."],
+  ["Weltweiter Impact 2026", "Die bisherige Website nannte 346.526 Teilnehmer (+35.807) und 9,2 Millionen Euro (+500.000 €) für die Rückenmarksforschung. Der regionale Pressebericht nennt 346.527 Teilnehmer – daher hier bewusst gerundet: rund 346.500."],
 ];
 
 export function FactsSection() {
