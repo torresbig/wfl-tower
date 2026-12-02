@@ -10,12 +10,6 @@ const facts = [
   ["Eine weltweite Bewegung", "Menschen auf der ganzen Welt laufen, rollen und gehen gemeinsam für die Rückenmarksforschung. Jeder Beitrag zählt – unabhängig von Tempo, Strecke oder persönlicher Bestleistung."],
 ];
 
-const pressImage = Object.values(import.meta.glob("../../assets/bilder/artikel_zeitung_2026.{jpg,jpeg,png,webp}", {
-  eager: true,
-  import: "default",
-  query: "?url",
-}))[0] as string | undefined;
-
 export function FactsSection() {
   return (
     <section id="wings-for-life" className="bg-[#f4f3ef] px-5 py-20 sm:px-8 lg:py-28">
@@ -25,48 +19,7 @@ export function FactsSection() {
           <h2 className="mt-3 text-4xl font-black tracking-tight text-[#082e45] sm:text-6xl">Mehr als ein Lauf.</h2>
           <p className="mt-5 text-lg leading-8 text-[#53636a]">Der Wings for Life World Run verbindet Menschen auf der ganzen Welt. Sie laufen, rollen oder gehen für eine gemeinsame Mission: eine Heilung für Querschnittlähmung zu finden.</p>
         </div>
-        <section className="mt-20 border-t border-[#cbd0cc] pt-12" aria-labelledby="annual-results-heading">
-          <div className="mb-9 max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-[.22em] text-[#d91e50]">Unsere Entwicklung seit 2021</p>
-            <h3 id="annual-results-heading" className="mt-3 text-3xl font-black tracking-tight text-[#082e45] sm:text-4xl">Gemeinsam Jahr für Jahr mehr bewegen.</h3>
-            <p className="mt-4 leading-7 text-[#53636a]">Tower & Friends ist 2021 gestartet. Hier zeigen wir die Jahresergebnisse, für die uns vollständige und bestätigte Zahlen vorliegen. Die Entwicklung begann schon früher – die Übersicht wird mit weiteren Jahresdaten ergänzt.</p>
-          </div>
 
-          <article className="overflow-hidden rounded-2xl border border-[#d9ded9] bg-white shadow-[0_2px_12px_rgba(8,46,69,0.045)]">
-            <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#e5e8e4] px-6 py-5 sm:px-8">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[.2em] text-[#d91e50]">Aktuellstes Ergebnis</p>
-                <h4 className="mt-1 text-4xl font-black tracking-tight text-[#082e45] sm:text-5xl">2026</h4>
-              </div>
-              <p className="text-sm font-semibold text-[#53636a]">Globaler Teamrang <span className="ml-1 text-xl font-black tabular-nums text-[#082e45]">#227</span></p>
-            </div>
-            <div className="grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)]">
-              <div className="grid grid-cols-2 gap-x-5 gap-y-7 p-6 sm:gap-x-8 sm:gap-y-8 sm:p-8 lg:content-center lg:p-10">
-                <div className="border-l-2 border-[#d91e50] pl-4">
-                  <p className="text-3xl font-black tabular-nums text-[#082e45] sm:text-4xl">58</p>
-                  <p className="mt-1 text-sm text-[#68777d]">Aktive Mitglieder</p>
-                </div>
-                <div className="border-l-2 border-[#d91e50] pl-4">
-                  <p className="text-3xl font-black tabular-nums text-[#082e45] sm:text-4xl">662,95</p>
-                  <p className="mt-1 text-sm text-[#68777d]">Gemeinsam erreichte Kilometer</p>
-                </div>
-                <div className="col-span-2 border-t border-[#e5e8e4] pt-5">
-                  <p className="text-3xl font-black tabular-nums text-[#d91e50] sm:text-4xl">3.458,68 €</p>
-                  <p className="mt-1 text-sm text-[#68777d]">Gesammelte Spenden</p>
-                </div>
-              </div>
-              <div className="flex min-h-[280px] items-center justify-center bg-[#f0f0eb] p-4 sm:p-6 lg:min-h-[360px]">
-                {pressImage ? (
-                  <img src={pressImage} alt="Zeitungsbericht über den Wings for Life World Run und Tower & Friends 2026" className="max-h-[500px] w-full object-contain" loading="lazy" />
-                ) : (
-                  <p className="p-8 text-center text-sm text-[#65747a]">Der Zeitungsartikel zum Jahresrückblick 2026 wird hier angezeigt.</p>
-                )}
-              </div>
-            </div>
-          </article>
-
-
-        </section>
 
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {facts.map(([title, content], index) => (
