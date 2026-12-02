@@ -1,108 +1,51 @@
 import { useEffect, useRef } from "react";
-import teamVideo from "../../assets/video/team-video.mp4";
 import whatisVideo from "../../assets/video/whatis.mp4";
 import missionVideo from "../../assets/video/mission.mp4";
 
-interface CTASectionProps {
+interface VideoSectionProps {
   variant?: "whatis" | "mission";
 }
 
-export function VideoSection({ variant }: CTASectionProps) {
+export function VideoSection({ variant = "whatis" }: VideoSectionProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const isWhatIs = variant === "whatis";
+  const video = isWhatIs ? whatisVideo : missionVideo;
+  const title = isWhatIs ? "Der Wings for Life World Run" : "Die Mission dahinter";
+  const description = isWhatIs
+    ? "Ein weltweiter Lauf ohne Ziellinie – das Catcher Car bestimmt, wie weit du kommst."
+    : "Gemeinsam laufen, rollen und gehen wir für die, die es nicht können.";
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            video.play().catch((error) => {
-              console.log("Video autoplay failed:", error);
-            });
-          } else {
-            video.pause();
-          }
-        });
-      },
-      { threshold: 0.5 } // 50% des Videos muss sichtbar sein
-    );
-
-    observer.observe(video);
-
-    return () => {
-      observer.disconnect();
-    };
+    const element = videoRef.current;
+    if (!element || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) element.play().catch(() => undefined);
+        else element.pause();
+      });
+    }, { threshold: 0.55 });
+    observer.observe(element);
+    return () => observer.disconnect();
   }, []);
-  if (variant === "whatis") {
-    return (
-      <section className="py-20 px-4 bg-red-600">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-12 text-white">
-            Was ist der Wings for Life World Run?
-          </h2>
-          <div className="relative rounded-xl overflow-hidden shadow-2xl">
-            <div className="aspect-video bg-black flex items-center justify-center">
-              <video
-                ref={videoRef}
-                controls
-                loop
-                className="w-full h-full"
-              >
-                <source src={whatisVideo} type="video/mp4" />
-                Dein Browser unterstützt das Video-Tag nicht.
-              </video>
-            </div>
-          </div>
-          <p className="text-lg text-center mt-4 text-white">
-            Video von Wings for Life --{" "}
-            <a
-              href="https://www.wingsforlifeworldrun.com/de/race-format"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-300 hover:text-blue-100"
-            >
-              https://www.wingsforlifeworldrun.com/de/race-format
-            </a>
-          </p>
+
+  return (
+    <section className={isWhatIs ? "bg-[#082e45] px-5 py-20 text-white sm:px-8 lg:py-28" : "bg-[#f4f3ef] px-5 py-20 text-[#082e45] sm:px-8 lg:py-28"}>
+      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.7fr_1.3fr] lg:items-center">
+        <div>
+          <p className={isWhatIs ? "text-xs font-bold uppercase tracking-[.25em] text-[#ff91a9]" : "text-xs font-bold uppercase tracking-[.25em] text-[#d91e50]"}>{isWhatIs ? "Das Format" : "Der Grund"}</p>
+          <h2 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">{title}</h2>
+          <p className={isWhatIs ? "mt-5 max-w-md leading-7 text-white/70" : "mt-5 max-w-md leading-7 text-[#53636a]"}>{description}</p>
+          <p className={isWhatIs ? "mt-6 text-xs leading-5 text-white/50" : "mt-6 text-xs leading-5 text-[#6c797d]"}>Video: Wings for Life · <a className="underline underline-offset-4 hover:no-underline" href={isWhatIs ? "https://www.wingsforlifeworldrun.com/de/race-format" : "https://www.wingsforlifeworldrun.com/de/mission"} target="_blank" rel="noopener noreferrer">Originalquelle ansehen</a></p>
         </div>
-      </section>
-    );
-  }
-  else  {
-    return (
-      <section className="py-20 px-4 bg-red-600">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-12 text-white">
-            Die Mission von Wings for Life
-          </h2>
-          <div className="relative rounded-xl overflow-hidden shadow-2xl">
-            <div className="aspect-video bg-black flex items-center justify-center">
-              <video
-                ref={videoRef}
-                controls
-                loop
-                className="w-full h-full"
-              >
-                <source src={missionVideo} type="video/mp4" />
-                Dein Browser unterstützt das Video-Tag nicht.
-              </video>
-            </div>
+        <div className="overflow-hidden bg-black shadow-2xl">
+          <div className="aspect-video">
+            <video ref={videoRef} controls playsInline preload="metadata" className="h-full w-full" aria-label={title}>
+              <source src={video} type="video/mp4" />
+              Dein Browser unterstützt das Video-Tag nicht.
+            </video>
           </div>
-          <p className="text-lg text-center mt-4 text-white">
-            Video von Wings for Life --{" "}
-            <a
-              href="https://www.wingsforlifeworldrun.com/de/mission"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-300 hover:text-blue-100"
-            >
-              https://www.wingsforlifeworldrun.com/de/mission
-            </a>
-          </p>
         </div>
-      </section>
-    );
-  }
+      </div>
+    </section>
+  );
 }
