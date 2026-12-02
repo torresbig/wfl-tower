@@ -1,109 +1,66 @@
-import { Users, MapPin, Calendar, PartyPopper } from "lucide-react";
+import { useState } from "react";
 
 export function StorySection() {
+  const [portraitExpanded, setPortraitExpanded] = useState(false);
+
   return (
-    <section className="py-20 px-4 bg-gradient-to-b from-white to-gray-50">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-[#003056]">
-            Die Geschichte von Tower & Friends
-          </h2>
-          <div className="w-24 h-1 bg-[#E2004C] mx-auto mb-8"></div>
+    <section id="geschichte" className="bg-[#f4f3ef] px-5 py-20 sm:px-8 lg:py-28">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-14 max-w-3xl">
+          <p className="text-xs font-bold uppercase tracking-[.25em] text-[#d91e50]">Die Menschen hinter dem Team</p>
+          <h2 className="mt-4 text-4xl font-black tracking-tight text-[#082e45] sm:text-6xl">Eine Idee. Viele Menschen. Ein gemeinsames Ziel.</h2>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-xl p-8 md:p-12 mb-12">
-          <div className="prose prose-lg max-w-none">
-            <p className="text-xl leading-relaxed text-gray-700 mb-6">
-              <strong className="text-[#E2004C]">Hallo, ich bin Thomas</strong> – seit 2015 durch einen Motorradunfall querschnittgelähmt. 
-              Aber das hat mich nicht gestoppt, sondern zu einer neuen Mission geführt.
-            </p>
-            
-            <p className="text-lg leading-relaxed text-gray-700 mb-6">
-              <strong>2021</strong> startete ich mit nur einer Handvoll Leute beim Wings for Life World Run. 
-              Heute, nur wenige Jahre später, sind wir eine <strong className="text-[#E2004C]">Familie von über 100 Mitgliedern</strong>!
-            </p>
+        <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-start">
+          <div>
+            <button type="button" onClick={() => setPortraitExpanded(!portraitExpanded)} aria-expanded={portraitExpanded} className="group relative block w-full overflow-hidden bg-[#dce2e1] text-left">
+              <div className={`flex aspect-[4/5] flex-col items-center justify-center border border-dashed border-[#71858c] px-8 text-center transition ${portraitExpanded ? "bg-[#d0dad8]" : "bg-[#e2e7e4]"}`}>
+                <span className="text-6xl font-black tracking-tight text-[#0a344b]/20">TS</span>
+                <span className="mt-5 text-sm font-bold uppercase tracking-[.18em] text-[#0a344b]">Platz für dein Porträt</span>
+                <span className="mt-2 max-w-xs text-sm leading-relaxed text-[#415762]">Hier kommt später ein persönliches Foto von Thomas hin. Der Platzhalter lässt sich dann einfach ersetzen.</span>
+                <span className="mt-6 border-b border-[#d91e50] pb-1 text-xs font-bold uppercase tracking-wider text-[#d91e50]">Platzhalter {portraitExpanded ? "schließen" : "ansehen"}</span>
+              </div>
+            </button>
+            <p className="mt-3 text-xs text-[#66747a]">Persönliches Foto folgt.</p>
+          </div>
 
-            <div className="bg-[#E2004C]/10 border-l-4 border-[#E2004C] p-6 my-8">
-              <p className="text-lg font-semibold text-gray-900">
-                2025: 55 aktive Läufer · Über 3.000 € Spenden · 100% für die Forschung
-              </p>
+          <div className="pt-1">
+            <p className="text-2xl font-semibold leading-snug text-[#082e45]">„Seit meinem Unfall 2015 hat sich mein Leben verändert. Aber eine Sache ist geblieben: Ich möchte etwas bewegen.“</p>
+            <div className="mt-7 space-y-5 text-base leading-8 text-[#45545b]">
+              <p><strong className="text-[#082e45]">Hallo, ich bin Thomas.</strong> Seit einem Motorradunfall im Jahr 2015 bin ich querschnittgelähmt. 2021 bin ich mit einer kleinen Gruppe beim Wings for Life World Run gestartet. Aus diesem Anfang ist Tower & Friends gewachsen.</p>
+              <p>Heute kommen Menschen aus der Region und darüber hinaus zusammen. Wir laufen, rollen oder gehen – jede und jeder auf die eigene Weise. Was uns verbindet, ist die Unterstützung der Rückenmarksforschung und die Freude daran, gemeinsam etwas auf die Beine zu stellen.</p>
+              <p>Der gemeinsame Treffpunkt ist Simmern im Hunsrück. Wer nicht vor Ort sein kann, kann als Teil des Teams trotzdem beim App Run von überall auf der Welt teilnehmen.</p>
             </div>
-            <div className="bg-[#E2004C]/10 border-l-4 border-[#E2004C] p-6 my-8">
-              <p className="text-lg font-semibold text-gray-900">
-                2026: 67 aktive Läufer · Über 3.300 € Spenden · 100% für die Forschung
-              </p>
+            <div className="mt-10 grid grid-cols-2 gap-4 border-y border-[#cbd0cc] py-6 sm:grid-cols-3">
+              <div><p className="text-4xl font-black tracking-tight text-[#d91e50]">2021</p><p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#53636a]">Unser Start</p></div>
+              <div><p className="text-4xl font-black tracking-tight text-[#d91e50]">67</p><p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#53636a]">Aktive 2026</p></div>
+              <div className="col-span-2 sm:col-span-1"><p className="text-4xl font-black tracking-tight text-[#d91e50]">3.500 €</p><p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#53636a]">Spenden 2026, laut Pressebericht</p></div>
             </div>
-
-            <p className="text-lg leading-relaxed text-gray-700 mb-6">
-              Jeder gespendete Euro fließt direkt in die <strong>Forschung zur Heilung von Querschnittlähmung</strong>. 
-              Das ist nicht nur ein Lauf – das ist Hoffnung in Bewegung.
-            </p>
           </div>
         </div>
 
-        {/* Unser Treffpunkt */}
-        <div className="bg-gradient-to-br from-[#003056] to-[#002040] rounded-2xl shadow-xl p-8 md:p-12 text-white mb-12">
-          <div className="flex items-center mb-6">
-            <MapPin className="w-10 h-10 mr-4" />
-            <h3 className="text-3xl font-bold">Unser Treffpunkt</h3>
+        <div className="mt-20 grid gap-10 bg-[#082e45] p-7 text-white sm:p-10 lg:grid-cols-[1fr_1fr] lg:p-14">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[.25em] text-[#ff7894]">Unser Treffpunkt</p>
+            <h3 className="mt-4 text-3xl font-black sm:text-4xl">Schinderhannesradweg, Simmern</h3>
+            <p className="mt-5 max-w-lg leading-7 text-white/75">Hier treffen wir uns zum gemeinsamen Start. Nach dem Lauf geht es – wenn es der Ablauf erlaubt – gemeinsam weiter zum Durchatmen, Austauschen und Feiern.</p>
+            <a className="mt-7 inline-flex border-b border-[#ff7894] pb-1 text-sm font-bold text-[#ff9ab0] hover:text-white" href="https://www.google.com/maps/dir/?api=1&destination=49.9783951,7.5110275" target="_blank" rel="noopener noreferrer">Route mit Google Maps planen →</a>
           </div>
-          
-          <p className="text-lg leading-relaxed mb-6">
-            Jedes Jahr treffen wir uns in <strong>Simmern (Hunsrück)</strong> auf dem Schinderhannesradweg. 
-            Hier starten wir gemeinsam unseren fantastischen Lauf!
-          </p>
-
-            <div className="mt-8">
-    <h4 className="text-white font-bold mb-4">Hier findest du uns:</h4>
-    <div className="rounded-xl overflow-hidden border-2 border-white/20 shadow-2xl">
-      <iframe
-        width="100%"
-        height="350"
-        src="https://maps.google.com/maps?q=49.9783951,7.5110275&t=&z=16&ie=UTF8&iwloc=&output=embed"
-        className="grayscale-[0.2] hover:grayscale-0 transition-all duration-500"
-      ></iframe>
-    </div>
-    <a 
-      href="https://www.google.com/maps/dir/?api=1&destination=49.9783951,7.5110275"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-block mt-4 text-[#E2004C] hover:underline font-medium"
-    >
-      → Route mit Google Maps planen
-    </a>
-  </div>
-
-          <div className="bg-white/10 rounded-lg p-6 backdrop-blur-sm">
-            <h4 className="text-xl font-bold mb-4 flex items-center">
-              <Calendar className="w-6 h-6 mr-3" />
-              Die perfekte Strategie
-            </h4>
-            <p className="text-lg leading-relaxed">
-              Die Strecke ist clever gewählt: Nach ungefähr der Hälfte deiner geplanten Distanz 
-              drehst du um und läufst zurück zum Start. Im Idealfall wirst du dort vom Catcher Car eingeholt. 
-              So bleiben wir alle zusammen und können anschließend gemeinsam durchatmen, quatschen und snacken!
-            </p>
+          <div className="min-h-[280px] overflow-hidden bg-[#173f55]">
+            <iframe title="Treffpunkt von Tower & Friends in Simmern" width="100%" height="320" loading="lazy" src="https://maps.google.com/maps?q=49.9783951,7.5110275&t=&z=16&ie=UTF8&iwloc=&output=embed" className="h-full min-h-[280px] w-full border-0" />
           </div>
         </div>
 
-        {/* After Party */}
-        <div className="bg-white rounded-2xl shadow-xl p-8 md:p-12">
-          <div className="flex items-center mb-6">
-            <PartyPopper className="w-10 h-10 mr-4 text-[#E2004C]" />
-            <h3 className="text-3xl font-bold text-[#003056]">After-Run Celebration 2026</h3>
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <div className="border-t-2 border-[#d91e50] bg-white p-7">
+            <p className="text-xs font-bold uppercase tracking-[.2em] text-[#d91e50]">Nach dem Lauf</p>
+            <h3 className="mt-3 text-2xl font-bold text-[#082e45]">Gemeinsam statt allein</h3>
+            <p className="mt-3 leading-7 text-[#53636a]">Nach dem Lauf ist Zeit für Gespräche, Essen und ein gemütliches Beisammensein. Die After-Run-Runde am Simmersee gehört für viele zum Teamtag dazu.</p>
           </div>
-          
-          <p className="text-lg leading-relaxed text-gray-700 mb-6">
-            Wie jedes Jahr wird's besonders cool: Nach dem Lauf treffen wir uns am <strong className="text-[#E2004C]">Simmersee </strong> 
-            zum gemeinsamen Grillen, Feiern und Genießen!
-          </p>
-
-          <div className="bg-gray-50 rounded-lg p-6">
-            <p className="text-lg text-gray-700 mb-3">
-              🍖 Grill wird organisiert<br />
-              🍺 Ein paar Getränke werden gesponsert<br />
-              🎒 Bring gerne was mit, wenn du kannst – gemeinsam schmeckt's besser!
-            </p>
+          <div className="border-t-2 border-[#082e45] bg-white p-7">
+            <p className="text-xs font-bold uppercase tracking-[.2em] text-[#d91e50]">Offen für alle</p>
+            <h3 className="mt-3 text-2xl font-bold text-[#082e45]">Laufen, rollen oder gehen</h3>
+            <p className="mt-3 leading-7 text-[#53636a]">Ob Laufprofi, Anfänger, Walker oder Rollstuhlfahrer: Bei Tower & Friends zählt nicht das Tempo, sondern dass wir gemeinsam ein Zeichen setzen.</p>
           </div>
         </div>
       </div>
