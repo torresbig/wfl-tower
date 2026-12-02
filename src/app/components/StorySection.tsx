@@ -1,26 +1,21 @@
-import { useState } from "react";
-
 export function StorySection() {
-  const [portraitExpanded, setPortraitExpanded] = useState(false);
-
   return (
     <section id="geschichte" className="bg-[#f4f3ef] px-5 py-20 sm:px-8 lg:py-28">
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-[.25em] text-[#d91e50]">Die Menschen hinter dem Team</p>
+          
           <h2 className="mt-4 text-4xl font-black tracking-tight text-[#082e45] sm:text-6xl">Eine Idee. Viele Menschen. Ein gemeinsames Ziel.</h2>
         </div>
 
         <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-start">
           <div>
-            <button type="button" onClick={() => setPortraitExpanded(!portraitExpanded)} aria-expanded={portraitExpanded} className="group relative block w-full overflow-hidden bg-[#dce2e1] text-left">
-              <div className={`flex aspect-[4/5] flex-col items-center justify-center border border-dashed border-[#71858c] px-8 text-center transition ${portraitExpanded ? "bg-[#d0dad8]" : "bg-[#e2e7e4]"}`}>
+            <div className="relative block w-full overflow-hidden bg-[#dce2e1] text-left">
+              <div className="flex aspect-[4/5] flex-col items-center justify-center border border-dashed border-[#71858c] bg-[#e2e7e4] px-8 text-center">
                 <span className="text-6xl font-black tracking-tight text-[#0a344b]/20">TS</span>
                 <span className="mt-5 text-sm font-bold uppercase tracking-[.18em] text-[#0a344b]">Platz für dein Porträt</span>
                 <span className="mt-2 max-w-xs text-sm leading-relaxed text-[#415762]">Hier kommt später ein persönliches Foto von Thomas hin. Der Platzhalter lässt sich dann einfach ersetzen.</span>
-                <span className="mt-6 border-b border-[#d91e50] pb-1 text-xs font-bold uppercase tracking-wider text-[#d91e50]">Platzhalter {portraitExpanded ? "schließen" : "ansehen"}</span>
-              </div>
-            </button>
+                </div>
+            </div>
             <p className="mt-3 text-xs text-[#66747a]">Persönliches Foto folgt.</p>
           </div>
 
@@ -53,12 +48,12 @@ export function StorySection() {
 
         <div className="mt-8 grid gap-5 md:grid-cols-2">
           <div className="border-t-2 border-[#d91e50] bg-white p-7">
-            <p className="text-xs font-bold uppercase tracking-[.2em] text-[#d91e50]">Nach dem Lauf</p>
+            
             <h3 className="mt-3 text-2xl font-bold text-[#082e45]">Gemeinsam statt allein</h3>
             <p className="mt-3 leading-7 text-[#53636a]">Nach dem Lauf ist Zeit für Gespräche, Essen und ein gemütliches Beisammensein. Die After-Run-Runde am Simmersee gehört für viele zum Teamtag dazu.</p>
           </div>
           <div className="border-t-2 border-[#082e45] bg-white p-7">
-            <p className="text-xs font-bold uppercase tracking-[.2em] text-[#d91e50]">Offen für alle</p>
+            
             <h3 className="mt-3 text-2xl font-bold text-[#082e45]">Laufen, rollen oder gehen</h3>
             <p className="mt-3 leading-7 text-[#53636a]">Ob Laufprofi, Anfänger, Walker oder Rollstuhlfahrer: Bei Tower & Friends zählt nicht das Tempo, sondern dass wir gemeinsam ein Zeichen setzen.</p>
           </div>
