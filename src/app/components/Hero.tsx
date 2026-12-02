@@ -31,7 +31,7 @@ export function Hero() {
   return (
     <header id="start" className="relative isolate min-h-[92svh] overflow-hidden bg-[#062d45] text-white">
       {heroPhoto && <img src={heroPhoto} alt="Tower & Friends gemeinsam beim Wings for Life World Run" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" fetchPriority="high" />}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#031d30]/95 via-[#062d45]/75 to-[#062d45]/15" />
+      <div className="absolute inset-0 -z-10 bg-[#031d30]/75" />
       <div className="mx-auto flex min-h-[92svh] max-w-7xl flex-col px-5 pb-12 pt-5 sm:px-8 lg:px-12">
         <nav aria-label="Hauptnavigation" className="flex items-center justify-between border-b border-white/20 pb-5">
           <a href="#start" className="text-lg font-black tracking-tight">TOWER <span className="text-[#ef315e]">&</span> FRIENDS</a>
@@ -41,21 +41,21 @@ export function Hero() {
             <a className="transition hover:text-white" href="#wings-for-life">Der World Run</a>
             <a className="transition hover:text-white" href="#kontakt">Kontakt</a>
           </div>
-          <a href="#mitmachen" className="rounded-full border border-white/60 px-4 py-2 text-sm font-semibold transition hover:bg-white hover:text-[#062d45]">Mitmachen</a>
+          <a href="#mitmachen" className="rounded-md border border-white/60 px-4 py-2 text-sm font-semibold transition hover:bg-white hover:text-[#062d45]">Mitmachen</a>
         </nav>
 
         <div className="flex flex-1 items-center py-16">
           <div className="max-w-3xl">
-            <p className="mb-5 text-xs font-bold uppercase tracking-[.28em] text-[#ff7894]">Simmern · Hunsrück · Gemeinsam für die Forschung</p>
+            
             <h1 className="max-w-3xl text-5xl font-black leading-[.98] tracking-[-.045em] sm:text-6xl lg:text-8xl">Laufen. Rollen.<br /><span className="text-[#ff7894]">Hoffnung bewegen.</span></h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl">Wir sind Tower & Friends. Eine Gemeinschaft, die beim Wings for Life World Run gemeinsam an den Start geht – für alle, die selbst nicht laufen können.</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               {registrationOpen ? (
-                <a href={teamJoinUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center rounded-full bg-[#e51f55] px-8 font-bold text-white transition hover:bg-[#c81748]">Jetzt dem Team beitreten <span className="ml-3" aria-hidden="true">→</span></a>
+                <a href={teamJoinUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center rounded-md bg-[#e51f55] px-8 font-bold text-white transition hover:bg-[#c81748]">Jetzt dem Team beitreten <span className="ml-3" aria-hidden="true">→</span></a>
               ) : (
                 <div className="rounded-full bg-white/15 px-7 py-4 text-center font-semibold">Anmeldung ab {formatDateShort(registrationDate)}</div>
               )}
-              <a href="#geschichte" className="inline-flex min-h-14 items-center justify-center rounded-full border border-white/55 px-8 font-semibold transition hover:bg-white/10">Unsere Geschichte entdecken</a>
+              <a href="#geschichte" className="inline-flex min-h-14 items-center justify-center rounded-md border border-white/55 px-8 font-semibold transition hover:bg-white/10">Unsere Geschichte entdecken</a>
             </div>
             <div className="mt-12 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/25 pt-6">
               <div><p className="text-xs uppercase tracking-widest text-white/65">Nächster Lauf</p><p className="mt-1 text-lg font-bold">9. Mai 2027</p></div>
