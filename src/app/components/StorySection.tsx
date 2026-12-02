@@ -26,10 +26,26 @@ export function StorySection() {
               <p>Heute kommen Menschen aus der Region und darüber hinaus zusammen. Wir laufen, rollen oder gehen – jede und jeder auf die eigene Weise. Was uns verbindet, ist die Unterstützung der Rückenmarksforschung und die Freude daran, gemeinsam etwas auf die Beine zu stellen.</p>
               <p>Der gemeinsame Treffpunkt ist Simmern im Hunsrück. Wer nicht vor Ort sein kann, kann als Teil des Teams trotzdem beim App Run von überall auf der Welt teilnehmen.</p>
             </div>
-            <div className="mt-10 grid grid-cols-2 gap-4 border-y border-[#cbd0cc] py-6 sm:grid-cols-3">
-              <div><p className="text-4xl font-black tracking-tight text-[#d91e50]">2021</p><p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#53636a]">Unser Start</p></div>
-              <div><p className="text-4xl font-black tracking-tight text-[#d91e50]">67</p><p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#53636a]">Aktive 2026</p></div>
-              <div className="col-span-2 sm:col-span-1"><p className="text-4xl font-black tracking-tight text-[#d91e50]">3.500 €</p><p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#53636a]">Spenden 2026, laut Pressebericht</p></div>
+            <div className="mt-10 border-y border-[#cbd0cc] py-7">
+              <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+                <h3 className="text-xl font-bold text-[#082e45]">Jahr für Jahr mehr bewegen.</h3>
+                <p className="text-sm text-[#68777d]">Die Entwicklung von Tower & Friends</p>
+              </div>
+              <div className="grid gap-6 sm:grid-cols-3">
+                <div className="border-l-2 border-[#aeb9b6] pl-4">
+                  <p className="text-2xl font-black text-[#082e45]">2021</p>
+                  <p className="mt-1 text-sm leading-6 text-[#53636a]">Der Anfang – Thomas startet mit einer kleinen Gruppe.</p>
+                </div>
+                <div className="border-l-2 border-[#aeb9b6] pl-4">
+                  <p className="text-2xl font-black text-[#082e45]">2025</p>
+                  <p className="mt-1 text-sm leading-6 text-[#53636a]"><strong className="text-[#d91e50]">55 Aktive</strong><br />Über 3.000 € Spenden</p>
+                </div>
+                <div className="border-l-2 border-[#d91e50] pl-4">
+                  <p className="text-2xl font-black text-[#082e45]">2026</p>
+                  <p className="mt-1 text-sm leading-6 text-[#53636a]"><strong className="text-[#d91e50]">67 Aktive · +12</strong><br />Über 3.300 € Spenden – laut Presse knapp 3.500 €</p>
+                </div>
+              </div>
+              <p className="mt-6 text-sm leading-6 text-[#53636a]">Aus einer kleinen Gruppe ist eine Gemeinschaft mit inzwischen über 100 Mitgliedern geworden. Und wir möchten weiter wachsen.</p>
             </div>
           </div>
         </div>
